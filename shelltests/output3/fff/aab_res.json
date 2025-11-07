@@ -1,0 +1,133 @@
+{
+    "input_path": "/home/octopus/.paddlex/predict_input/aab.jpeg",
+    "page_index": null,
+    "model_settings": {
+        "use_doc_preprocessor": false,
+        "use_layout_detection": true,
+        "use_chart_recognition": false,
+        "format_block_content": false
+    },
+    "parsing_res_list": [
+        {
+            "block_label": "paragraph_title",
+            "block_content": "An unhealthy diet",
+            "block_bbox": [
+                423,
+                134,
+                767,
+                183
+            ],
+            "block_id": 0,
+            "block_order": 1
+        },
+        {
+            "block_label": "text",
+            "block_content": "Jenny did not have a healthy diet. She did not eat meat. She only eat a few Vegetas.",
+            "block_bbox": [
+                57,
+                195,
+                1110,
+                332
+            ],
+            "block_id": 1,
+            "block_order": 2
+        },
+        {
+            "block_label": "text",
+            "block_content": "Out of the blue, Jenny feel sick because she\nnot eat them. She get a fever as sick as a dog. She lie\ndown on her bed. Mum asked, \"How you?\" Jeney said,\n\"I feel\" Mum felt Mum and Jenny went to the hospital\nand saw the doctor. The doctor gave some advice to Jenny.\nHe said, \"You should more meat,\" Jenny felt embarrassed.",
+            "block_bbox": [
+                50,
+                334,
+                1136,
+                808
+            ],
+            "block_id": 2,
+            "block_order": 3
+        },
+        {
+            "block_label": "text",
+            "block_content": "In the end, Jenny and Mom went restaurant.\nJenny eat more meat. She let that she need to have a balanced diet what an unlucky day!",
+            "block_bbox": [
+                39,
+                815,
+                1110,
+                1050
+            ],
+            "block_id": 3,
+            "block_order": 4
+        },
+        {
+            "block_label": "footer",
+            "block_content": "☑Checked",
+            "block_bbox": [
+                776,
+                1389,
+                1004,
+                1465
+            ],
+            "block_id": 4,
+            "block_order": null
+        }
+    ],
+    "layout_det_res": {
+        "input_path": null,
+        "page_index": null,
+        "boxes": [
+            {
+                "cls_id": 17,
+                "label": "paragraph_title",
+                "score": 0.6945655345916748,
+                "coordinate": [
+                    423.1319580078125,
+                    134.53823852539062,
+                    767.943603515625,
+                    183.98910522460938
+                ]
+            },
+            {
+                "cls_id": 22,
+                "label": "text",
+                "score": 0.9721554517745972,
+                "coordinate": [
+                    57.80548095703125,
+                    195.26449584960938,
+                    1110.93798828125,
+                    332.8263244628906
+                ]
+            },
+            {
+                "cls_id": 22,
+                "label": "text",
+                "score": 0.9711312055587769,
+                "coordinate": [
+                    50.17535400390625,
+                    334.40716552734375,
+                    1136.797607421875,
+                    808.3799438476562
+                ]
+            },
+            {
+                "cls_id": 22,
+                "label": "text",
+                "score": 0.9358594417572021,
+                "coordinate": [
+                    39.2032470703125,
+                    815.4306640625,
+                    1110.2979736328125,
+                    1050.64111328125
+                ]
+            },
+            {
+                "cls_id": 8,
+                "label": "footer",
+                "score": 0.784168004989624,
+                "coordinate": [
+                    776.5411376953125,
+                    1389.302490234375,
+                    1004.8814697265625,
+                    1465.736083984375
+                ]
+            }
+        ]
+    }
+}

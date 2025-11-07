@@ -1,0 +1,271 @@
+{
+    "input_path": "/home/octopus/.paddlex/predict_input/aaa.jpeg",
+    "page_index": null,
+    "model_settings": {
+        "use_doc_preprocessor": false,
+        "use_layout_detection": true,
+        "use_chart_recognition": false,
+        "format_block_content": false
+    },
+    "parsing_res_list": [
+        {
+            "block_label": "aside_text",
+            "block_content": "寫於邊界以外的答案，將不予評閱。",
+            "block_bbox": [
+                94,
+                532,
+                124,
+                928
+            ],
+            "block_id": 0,
+            "block_order": null
+        },
+        {
+            "block_label": "aside_text",
+            "block_content": "当时",
+            "block_bbox": [
+                22,
+                937,
+                92,
+                1206
+            ],
+            "block_id": 1,
+            "block_order": null
+        },
+        {
+            "block_label": "doc_title",
+            "block_content": "和几个孩子",
+            "block_bbox": [
+                675,
+                71,
+                849,
+                143
+            ],
+            "block_id": 2,
+            "block_order": 1
+        },
+        {
+            "block_label": "text",
+            "block_content": "的活动",
+            "block_bbox": [
+                288,
+                85,
+                395,
+                153
+            ],
+            "block_id": 3,
+            "block_order": 2
+        },
+        {
+            "block_label": "text",
+            "block_content": "抽它螺，而我们是那群孩子的其中之一，只是我往往都不中人意，只能划给在一旁，看看他们一群人又欢又笑，气氛氛围热闹，我却感到有些无适。",
+            "block_bbox": [
+                127,
+                165,
+                1100,
+                407
+            ],
+            "block_id": 4,
+            "block_order": 3
+        },
+        {
+            "block_label": "text",
+            "block_content": "至于跳大绳，这可谓是我的童年阴影了，虽然有幸得以加入参与，可当两个人分别持着手绳之际走到身前身后时，心头便没由来的一阵慌张，那种感觉类似于一把冒着寒光的刀子架在脖间，你不自主地想紧着刀锋与皮肤接触时，鲜血顺着刀身而下的鳞片情形，怒啸，慌乱，挣扎；逃亡，时刻在脑海里被绳子绊倒的痛楚，结果便是在注意力分散的情况下，整个人被绳子绊倒在地，相比于身上冷见传来的疼痛，周围陆续响起的朝笑声才是要了我命胆尖刀，如今回想起来，都还是格外刺耳……直到后来再一次被绳子绊倒后，摔断了两颗牙，张开手，鲜血顺着手掌的纹路曼延开来，滴落在地，那是我第一次知道，回忆比电影里的更灵、渗人。当时我双手捂着断牙，像保全着",
+            "block_bbox": [
+                128,
+                405,
+                1101,
+                950
+            ],
+            "block_id": 5,
+            "block_order": 4
+        },
+        {
+            "block_label": "text",
+            "block_content": "",
+            "block_bbox": [
+                125,
+                946,
+                1127,
+                1394
+            ],
+            "block_id": 6,
+            "block_order": 5
+        },
+        {
+            "block_label": "text",
+            "block_content": "寫於邊界以外的答案，將不予評閱。",
+            "block_bbox": [
+                140,
+                1398,
+                509,
+                1441
+            ],
+            "block_id": 7,
+            "block_order": 6
+        },
+        {
+            "block_label": "footer",
+            "block_content": "20×20=400",
+            "block_bbox": [
+                979,
+                1380,
+                1100,
+                1404
+            ],
+            "block_id": 8,
+            "block_order": null
+        },
+        {
+            "block_label": "footer",
+            "block_content": "2024-DSE-CH LANG 2-8",
+            "block_bbox": [
+                131,
+                1542,
+                341,
+                1571
+            ],
+            "block_id": 9,
+            "block_order": null
+        },
+        {
+            "block_label": "number",
+            "block_content": "8",
+            "block_bbox": [
+                624,
+                1519,
+                643,
+                1546
+            ],
+            "block_id": 10,
+            "block_order": null
+        }
+    ],
+    "layout_det_res": {
+        "input_path": null,
+        "page_index": null,
+        "boxes": [
+            {
+                "cls_id": 2,
+                "label": "aside_text",
+                "score": 0.5993508696556091,
+                "coordinate": [
+                    94.46228790283203,
+                    532.8248291015625,
+                    124.17606353759766,
+                    928.6781005859375
+                ]
+            },
+            {
+                "cls_id": 2,
+                "label": "aside_text",
+                "score": 0.5447785258293152,
+                "coordinate": [
+                    22.779273986816406,
+                    937.197998046875,
+                    92.09813690185547,
+                    1206.186767578125
+                ]
+            },
+            {
+                "cls_id": 6,
+                "label": "doc_title",
+                "score": 0.5123403072357178,
+                "coordinate": [
+                    675.5552368164062,
+                    71.91021728515625,
+                    849.2665405273438,
+                    143.44012451171875
+                ]
+            },
+            {
+                "cls_id": 22,
+                "label": "text",
+                "score": 0.6118625998497009,
+                "coordinate": [
+                    288.5931396484375,
+                    85.41128540039062,
+                    395.2369384765625,
+                    153.17404174804688
+                ]
+            },
+            {
+                "cls_id": 22,
+                "label": "text",
+                "score": 0.9723944664001465,
+                "coordinate": [
+                    127.23825073242188,
+                    165.66055297851562,
+                    1100.881103515625,
+                    407.6163635253906
+                ]
+            },
+            {
+                "cls_id": 22,
+                "label": "text",
+                "score": 0.6333711743354797,
+                "coordinate": [
+                    128.6534423828125,
+                    405.0091552734375,
+                    1101.793212890625,
+                    950.3309326171875
+                ]
+            },
+            {
+                "cls_id": 22,
+                "label": "text",
+                "score": 0.5780080556869507,
+                "coordinate": [
+                    125.31936645507812,
+                    946.102294921875,
+                    1127.0238037109375,
+                    1394.758056640625
+                ]
+            },
+            {
+                "cls_id": 22,
+                "label": "text",
+                "score": 0.5976351499557495,
+                "coordinate": [
+                    140.05429077148438,
+                    1398.779296875,
+                    509.1657409667969,
+                    1441.42822265625
+                ]
+            },
+            {
+                "cls_id": 8,
+                "label": "footer",
+                "score": 0.8061138987541199,
+                "coordinate": [
+                    979.1818237304688,
+                    1380.267578125,
+                    1100.886962890625,
+                    1404.89697265625
+                ]
+            },
+            {
+                "cls_id": 8,
+                "label": "footer",
+                "score": 0.9290323853492737,
+                "coordinate": [
+                    131.0296630859375,
+                    1542.592529296875,
+                    341.6044921875,
+                    1571.61474609375
+                ]
+            },
+            {
+                "cls_id": 16,
+                "label": "number",
+                "score": 0.8810975551605225,
+                "coordinate": [
+                    624.7191162109375,
+                    1519.503662109375,
+                    643.9066162109375,
+                    1546.560546875
+                ]
+            }
+        ]
+    }
+}
