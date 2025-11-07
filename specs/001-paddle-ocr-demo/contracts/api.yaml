@@ -1,0 +1,689 @@
+openapi: 3.0.3
+info:
+  title: Paddle OCR/VL Comparison Platform API
+  description: |
+    REST API for uploading documents, processing with PaddleOCR and PaddleOCR VL engines,
+    retrieving results, and exporting historical test data.
+  version: 1.0.0
+  contact:
+    name: POC Development Team
+
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+
+tags:
+  - name: upload
+    description: Document upload operations
+  - name: processing
+    description: OCR/VL processing operations
+  - name: history
+    description: Historical test results
+  - name: export
+    description: Data export operations
+
+paths:
+  /api/upload:
+    post:
+      tags: [upload]
+      summary: Upload a document for processing
+      description: |
+        Upload a document (PNG, JPG, JPEG, PDF) to be processed by both OCR and VL engines.
+        Creates a TestSession and initiates background processing.
+      operationId: uploadDocument
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Document file (max 10MB)
+      responses:
+        '201':
+          description: Document uploaded successfully, processing initiated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadResponse'
+        '400':
+          description: Invalid file (unsupported format, too large, corrupted)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: File size exceeds 10MB limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error during upload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/sessions/{session_id}:
+    get:
+      tags: [processing]
+      summary: Get test session details
+      description: |
+        Retrieve details of a specific test session including processing status,
+        results from both engines, and performance metrics.
+      operationId: getSession
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: TestSession identifier
+      responses:
+        '200':
+          description: Session details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionDetail'
+        '404':
+          description: Session not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/sessions:
+    get:
+      tags: [history]
+      summary: List test sessions
+      description: |
+        Retrieve a paginated list of test sessions with optional filtering and sorting.
+        Supports filtering by date range, document name, and status.
+      operationId: listSessions
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number for pagination
+        - name: per_page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Results per page
+        - name: date_from
+          in: query
+          schema:
+            type: string
+            format: date
+          description: Filter sessions created on or after this date
+        - name: date_to
+          in: query
+          schema:
+            type: string
+            format: date
+          description: Filter sessions created on or before this date
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [queued, processing, completed, partial, failed]
+          description: Filter by processing status
+        - name: document_name
+          in: query
+          schema:
+            type: string
+          description: Filter by document filename (partial match)
+        - name: sort_by
+          in: query
+          schema:
+            type: string
+            enum: [created_at, total_duration, status]
+            default: created_at
+          description: Sort field
+        - name: sort_order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+          description: Sort order
+      responses:
+        '200':
+          description: Sessions retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionList'
+        '400':
+          description: Invalid query parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/sessions/{session_id}/retry:
+    post:
+      tags: [processing]
+      summary: Retry failed processing
+      description: |
+        Retry processing for a failed or partial session. Re-runs both OCR and VL engines.
+      operationId: retrySession
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: TestSession identifier
+      responses:
+        '202':
+          description: Processing retry initiated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetryResponse'
+        '400':
+          description: Session cannot be retried (not in failed/partial state)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Session not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/export:
+    post:
+      tags: [export]
+      summary: Export historical results
+      description: |
+        Export test session results in JSON format with optional filtering.
+        Returns a downloadable JSON file with full detail preservation.
+      operationId: exportResults
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date_from:
+                  type: string
+                  format: date
+                  description: Export sessions from this date
+                date_to:
+                  type: string
+                  format: date
+                  description: Export sessions up to this date
+                status:
+                  type: array
+                  items:
+                    type: string
+                    enum: [queued, processing, completed, partial, failed]
+                  description: Export only sessions with these statuses
+                include_errors:
+                  type: boolean
+                  default: true
+                  description: Include error messages in export
+      responses:
+        '200':
+          description: Export generated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportData'
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                example: 'attachment; filename="export_2025-11-07.json"'
+        '400':
+          description: Invalid export parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error during export
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/documents/{document_id}/file:
+    get:
+      tags: [history]
+      summary: Download original document
+      description: |
+        Retrieve the original uploaded document file for viewing.
+      operationId: getDocumentFile
+      parameters:
+        - name: document_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Document identifier
+      responses:
+        '200':
+          description: Document file retrieved
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Document not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/health:
+    get:
+      tags: [processing]
+      summary: Health check
+      description: |
+        Check API and PaddleOCR engine availability.
+      operationId: healthCheck
+      responses:
+        '200':
+          description: Service healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [healthy, degraded]
+                  ocr_available:
+                    type: boolean
+                  vl_available:
+                    type: boolean
+                  database_connected:
+                    type: boolean
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    UploadResponse:
+      type: object
+      required:
+        - session_id
+        - document_id
+        - status
+      properties:
+        session_id:
+          type: string
+          format: uuid
+          description: Created test session identifier
+        document_id:
+          type: string
+          format: uuid
+          description: Uploaded document identifier
+        status:
+          type: string
+          enum: [queued]
+          description: Initial processing status
+        message:
+          type: string
+          example: "Document uploaded successfully. Processing initiated."
+
+    SessionDetail:
+      type: object
+      required:
+        - session_id
+        - document
+        - status
+        - created_at
+      properties:
+        session_id:
+          type: string
+          format: uuid
+        document:
+          $ref: '#/components/schemas/DocumentInfo'
+        status:
+          type: string
+          enum: [queued, processing, completed, partial, failed]
+        created_at:
+          type: string
+          format: date-time
+        started_at:
+          type: string
+          format: date-time
+          nullable: true
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+        total_duration:
+          type: number
+          format: float
+          nullable: true
+          description: Total processing time in seconds
+        error_message:
+          type: string
+          nullable: true
+        ocr_result:
+          $ref: '#/components/schemas/OCRResult'
+          nullable: true
+        vl_result:
+          $ref: '#/components/schemas/VLResult'
+          nullable: true
+        performance_metrics:
+          $ref: '#/components/schemas/PerformanceMetrics'
+          nullable: true
+
+    DocumentInfo:
+      type: object
+      required:
+        - document_id
+        - filename
+        - file_size
+        - mime_type
+        - uploaded_at
+      properties:
+        document_id:
+          type: string
+          format: uuid
+        filename:
+          type: string
+        file_size:
+          type: integer
+          description: Size in bytes
+        mime_type:
+          type: string
+          enum: [image/png, image/jpeg, image/jpg, application/pdf]
+        uploaded_at:
+          type: string
+          format: date-time
+
+    OCRResult:
+      type: object
+      properties:
+        processing_time:
+          type: number
+          format: float
+          nullable: true
+          description: Processing duration in seconds
+        extracted_text:
+          type: string
+          nullable: true
+        structured_data:
+          type: object
+          nullable: true
+          description: OCR output structure (boxes, confidence, layout)
+        confidence_score:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          nullable: true
+        character_count:
+          type: integer
+          nullable: true
+        error:
+          type: string
+          nullable: true
+        engine_version:
+          type: string
+
+    VLResult:
+      type: object
+      properties:
+        processing_time:
+          type: number
+          format: float
+          nullable: true
+          description: Processing duration in seconds
+        extracted_text:
+          type: string
+          nullable: true
+          description: Extracted text with markdown formatting
+        structured_data:
+          type: object
+          nullable: true
+          description: VL output structure (tables, images, formulas)
+        confidence_score:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          nullable: true
+        character_count:
+          type: integer
+          nullable: true
+        table_count:
+          type: integer
+          nullable: true
+        image_count:
+          type: integer
+          nullable: true
+        error:
+          type: string
+          nullable: true
+        engine_version:
+          type: string
+
+    PerformanceMetrics:
+      type: object
+      properties:
+        ocr_processing_time:
+          type: number
+          format: float
+          nullable: true
+        vl_processing_time:
+          type: number
+          format: float
+          nullable: true
+        ocr_confidence:
+          type: number
+          format: float
+          nullable: true
+        vl_confidence:
+          type: number
+          format: float
+          nullable: true
+        ocr_char_count:
+          type: integer
+          nullable: true
+        vl_char_count:
+          type: integer
+          nullable: true
+        ocr_status:
+          type: string
+          enum: [success, failed]
+        vl_status:
+          type: string
+          enum: [success, failed]
+        faster_engine:
+          type: string
+          enum: [ocr, vl, tie]
+          nullable: true
+        more_confident_engine:
+          type: string
+          enum: [ocr, vl, tie]
+          nullable: true
+
+    SessionListItem:
+      type: object
+      required:
+        - session_id
+        - filename
+        - status
+        - created_at
+      properties:
+        session_id:
+          type: string
+          format: uuid
+        filename:
+          type: string
+        status:
+          type: string
+          enum: [queued, processing, completed, partial, failed]
+        created_at:
+          type: string
+          format: date-time
+        total_duration:
+          type: number
+          format: float
+          nullable: true
+        ocr_status:
+          type: string
+          enum: [success, failed, pending]
+        vl_status:
+          type: string
+          enum: [success, failed, pending]
+
+    SessionList:
+      type: object
+      required:
+        - sessions
+        - pagination
+      properties:
+        sessions:
+          type: array
+          items:
+            $ref: '#/components/schemas/SessionListItem'
+        pagination:
+          type: object
+          required:
+            - page
+            - per_page
+            - total_pages
+            - total_items
+          properties:
+            page:
+              type: integer
+            per_page:
+              type: integer
+            total_pages:
+              type: integer
+            total_items:
+              type: integer
+
+    RetryResponse:
+      type: object
+      required:
+        - session_id
+        - status
+        - message
+      properties:
+        session_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [queued]
+        message:
+          type: string
+          example: "Processing retry initiated"
+
+    ExportData:
+      type: object
+      required:
+        - export_metadata
+        - sessions
+      properties:
+        export_metadata:
+          type: object
+          required:
+            - exported_at
+            - total_sessions
+          properties:
+            exported_at:
+              type: string
+              format: date-time
+            total_sessions:
+              type: integer
+            filters_applied:
+              type: object
+              properties:
+                date_from:
+                  type: string
+                  format: date
+                date_to:
+                  type: string
+                  format: date
+                status:
+                  type: array
+                  items:
+                    type: string
+        sessions:
+          type: array
+          items:
+            $ref: '#/components/schemas/SessionDetail'
+
+    Error:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: Error type/code
+        message:
+          type: string
+          description: Human-readable error message
+        details:
+          type: object
+          nullable: true
+          description: Additional error details for debugging
