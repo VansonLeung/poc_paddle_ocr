@@ -29,19 +29,19 @@ description: "Implementation tasks for Paddle OCR/VL Comparison Platform"
 
 **Purpose**: Project initialization and basic structure per constitution requirements
 
-- [ ] T001 Create backend directory structure (src/models, src/services, src/api, src/core, tests)
-- [ ] T002 Create frontend directory structure (src/components, src/pages, src/services, src/hooks, tests)
-- [ ] T003 Create data directory structure (uploads, results, logs)
-- [ ] T004 [P] Initialize backend Python project with requirements.txt in backend/
-- [ ] T005 [P] Initialize frontend npm project with package.json in frontend/
-- [ ] T006 [P] Create backend/requirements-gpu.txt for paddlepaddle-gpu dependencies
-- [ ] T007 [P] Create backend/requirements-cpu.txt for paddlepaddle dependencies
-- [ ] T008 [P] Configure ESLint and Prettier for frontend in frontend/.eslintrc.js and frontend/.prettierrc
-- [ ] T009 [P] Configure Ruff and Black for backend in backend/pyproject.toml
-- [ ] T010 [P] Setup pytest configuration in backend/pytest.ini
-- [ ] T011 [P] Setup Vitest configuration in frontend/vite.config.js
-- [ ] T012 [P] Create .env.example files for backend and frontend with required variables
-- [ ] T013 [P] Configure Git pre-commit hooks for linting in .pre-commit-config.yaml
+- [x] T001 Create backend directory structure (src/models, src/services, src/api, src/core, tests)
+- [x] T002 Create frontend directory structure (src/components, src/pages, src/services, src/hooks, tests)
+- [x] T003 Create data directory structure (uploads, results, logs)
+- [x] T004 [P] Initialize backend Python project with requirements.txt in backend/
+- [x] T005 [P] Initialize frontend npm project with package.json in frontend/
+- [x] T006 [P] Create backend/requirements-gpu.txt for paddlepaddle-gpu dependencies
+- [x] T007 [P] Create backend/requirements-cpu.txt for paddlepaddle dependencies
+- [x] T008 [P] Configure ESLint and Prettier for frontend in frontend/.eslintrc.js and frontend/.prettierrc
+- [x] T009 [P] Configure Ruff and Black for backend in backend/pyproject.toml
+- [x] T010 [P] Setup pytest configuration in backend/pytest.ini
+- [x] T011 [P] Setup Vitest configuration in frontend/vite.config.js
+- [x] T012 [P] Create .env.example files for backend and frontend with required variables
+- [x] T013 [P] Configure Git pre-commit hooks for linting in .pre-commit-config.yaml
 
 **Checkpoint**: Project structure complete - development environment ready
 
